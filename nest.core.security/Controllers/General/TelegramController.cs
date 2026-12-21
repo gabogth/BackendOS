@@ -1,5 +1,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using nest.core.aplicacion.telegram.Menus.Commands;
 using nest.core.aplicacion.general.RaciemsaGuias.Commands;
 using nest.core.dominio.General.Telegram;
 using nest.core.security.Extensions;
@@ -39,9 +40,13 @@ namespace nest.core.security.Controllers.General
             if (message is null || string.IsNullOrWhiteSpace(texto))
                 return Ok();
 
-            // Ignorar /start si el usuario solo abrió el bot
+            // Enviar el menú principal cuando el usuario inicia el bot.
             if (texto.Equals("/start", StringComparison.OrdinalIgnoreCase))
+            {
+                if (message.Chat is not null)
+                    await sender.Send(new EnviarMenuPrincipalCommand(message.Chat.Id), ct);
                 return Ok();
+            }
 
             // 3. Ejecutar tu Command existente mediante MediatR
             //var command = new RaciemsaGuiasCrearCommand(texto);

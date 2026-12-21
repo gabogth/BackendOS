@@ -99,11 +99,17 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "nest.core.aplicacion.iclock
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "nest.core.infraestructura.iclock", "nest.core.infraestructura.iclock\nest.core.infraestructura.iclock.csproj", "{3066D5A9-6810-49F8-B93B-0F9A4B1D8A2E}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nest.core.aplicacion.telegram", "nest.core.aplicacion.telegram\nest.core.aplicacion.telegram.csproj", "{9838EB89-234B-4842-A606-8680C5F74826}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9838EB89-234B-4842-A606-8680C5F74826}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9838EB89-234B-4842-A606-8680C5F74826}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9838EB89-234B-4842-A606-8680C5F74826}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9838EB89-234B-4842-A606-8680C5F74826}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1C20BC2E-C0A3-4799-B521-EE42131D7B25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1C20BC2E-C0A3-4799-B521-EE42131D7B25}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3A39EE9A-F8B2-4EC7-B3BB-6224E97E4B8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -177,6 +183,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{9838EB89-234B-4842-A606-8680C5F74826} = {0C7E7657-5A4E-423A-876C-85816FF210D6}
 		{1C20BC2E-C0A3-4799-B521-EE42131D7B25} = {9842F033-5A3B-44D2-AE92-A15CB82003E5}
 		{3A39EE9A-F8B2-4EC7-B3BB-6224E97E4B8B} = {B8494947-0BD9-4763-BC5A-40667E95E294}
 		{F71CDDA5-374C-495E-B4AC-49034077CA51} = {7598498A-9B3E-4E43-9743-73C8A19EE155}
