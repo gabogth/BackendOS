@@ -111,7 +111,8 @@ namespace nest.core.aplicacion.rrhh.Mapper
                 .ForMember(dest => dest.HorarioDetalleEvento, opt => opt.Ignore())
                 .ForMember(dest => dest.RegistroAsistenciaPolitica, opt => opt.Ignore())
                 .ForMember(dest => dest.RegistroAsistenciaOrdenTrabajo, opt => opt.Ignore())
-                .ForMember(dest => dest.RegistroAsistenciaAdjunto, opt => opt.Ignore());
+                .ForMember(dest => dest.RegistroAsistenciaAdjunto, opt => opt.Ignore())
+                .ForMember(dest => dest.RegistroAsistenciaAdjuntos, opt => opt.Ignore());
             CreateMap<RegistroAsistenciaOrdenTrabajo, RegistroAsistenciaOrdenTrabajo>()
                 .ForMember(dest => dest.RegistroAsistencia, opt => opt.Ignore())
                 .ForMember(dest => dest.OrdenTrabajoCabecera, opt => opt.Ignore());

@@ -24,4 +24,9 @@
     <ProjectReference Include="..\nest.core.infraestructura.security\nest.core.infraestructura.security.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="RaciemsaGuias\Behaviors\" />
+    <Folder Include="RaciemsaGuias\Queries\" />
+  </ItemGroup>
+
 </Project>

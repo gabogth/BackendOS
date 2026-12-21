@@ -19,6 +19,7 @@ namespace nest.core.security.Extensions
             public const string PATRIMONIAL = "patrimonial";
             public const string DATASOURCE = "datasource";
             public const string ICLOCK = "iclock";
+            public const string TELEGRAM = "telegram";
         }
 
         public static Dictionary<string, SwaggerModelEndpoint> Endpoints = new Dictionary<string, SwaggerModelEndpoint>
@@ -35,6 +36,7 @@ namespace nest.core.security.Extensions
             { EndpointsEnum.MANTTO, new SwaggerModelEndpoint { Title = "Mantenimiento API", Version = "v1", MainPath = "mantto" } },
             { EndpointsEnum.PATRIMONIAL, new SwaggerModelEndpoint { Title = "Patrimonial API", Version = "v1", MainPath = "patrimonial" } },
             //{ EndpointsEnum.DATASOURCE, new SwaggerModelEndpoint { Title = "Datasource API", Version = "v1", MainPath = "datasource" } },
+            { EndpointsEnum.TELEGRAM, new SwaggerModelEndpoint { Title = "Telegram API", Version = "v1", MainPath = "telegram" } },
             { EndpointsEnum.ICLOCK, new SwaggerModelEndpoint { Title = "iClock API", Version = "v1", MainPath = "iclock" } }
 
         };
