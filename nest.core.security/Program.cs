@@ -50,6 +50,14 @@ builder.Services.AddHttpClient($"admService", client =>
     client.DefaultRequestHeaders.Add("Accept", "application/json");
     client.Timeout = TimeSpan.FromSeconds(30);
 });
+builder.Services.AddHttpClient("telegramService", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Telegram:BaseUrl"]);
+});
+builder.Services.AddHttpClient("googleForms", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["RaciemsaGuias:BaseUrl"]);
+});
 // End services custom
 
 builder.Services.AddControllers()

@@ -1,6 +1,5 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using nest.core.aplicacion.telegram.Menus.Commands;
 using nest.core.aplicacion.general.RaciemsaGuias.Commands;
 using nest.core.dominio.General.Telegram;
 using nest.core.security.Extensions;
@@ -18,6 +17,18 @@ namespace nest.core.security.Controllers.General
         {
             this.sender = sender;
             this.configuration = configuration;
+        }
+
+        [HttpGet("{guia}")]
+        [ProducesResponseType(200)]
+        [ProducesResponseType(401)]
+        public async Task<IActionResult> RecibirDesdeTelegram([FromRoute] string guia, CancellationToken ct)
+        {
+            var command = new RaciemsaGuiasCrearCommand(guia);
+            await sender.Send(command, ct);
+
+            // Telegram requiere HTTP 200 para confirmar recepción
+            return Ok();
         }
 
         [HttpPost("telegram-webhook")]
@@ -44,7 +55,14 @@ namespace nest.core.security.Controllers.General
             if (texto.Equals("/start", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
-                    await sender.Send(new EnviarMenuPrincipalCommand(message.Chat.Id), ct);
+                    await sender.Send(new RaciemsaGuiasMenuPrincipalCommand(message.Chat.Id), ct);
+                return Ok();
+            }
+
+            if (texto.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase))
+            {
+                if (message.Chat is not null)
+                    await sender.Send(new RaciemsaGuiasListarDestinosCrearCommand(message.Chat.Id), ct);
                 return Ok();
             }
 

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace nest.core.aplicacion.telegram.Models;
+namespace nest.core.dominio.Telegram;
 
 public sealed record TelegramSendReplyKeyboardRequest(
     [property: JsonPropertyName("chat_id")] long ChatId,

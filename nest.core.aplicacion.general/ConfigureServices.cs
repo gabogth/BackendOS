@@ -20,11 +20,13 @@ using nest.core.dominio.General.PersonaEntities;
 using nest.core.dominio.General.ProvinciaEntities;
 using nest.core.dominio.General.SexoEntities;
 using nest.core.dominio.Security.Tenant;
+using nest.core.dominio.Telegram;
 using nest.core.dominio.Transaccional;
 using nest.core.infraestructura.db.Transaccional;
 using nest.core.infraestructura.general;
 using nest.core.infraestructura.general.Extensiones;
 using nest.core.infraestructura.general.Storage;
+using nest.core.infraestructura.telegram;
 
 namespace nest.core.aplicacion.general
 {
@@ -54,6 +56,7 @@ namespace nest.core.aplicacion.general
             services.AddTransient<IAdjuntoConfigProviderRepository, AdjuntoConfigProviderRepository>();
             services.AddTransient<IAdjuntoTipoRepository, AdjuntoTipoRepository>();
             services.AddTransient<IPersonaAdjuntoRepository, PersonaAdjuntoRepository>();
+            services.AddTransient<IQuestionRepository, QuestionRepository>();
             return services;
         }
         private static void ConfigureValidation(this IServiceCollection services, IConfigurationManager configuration)

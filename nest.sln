@@ -43,6 +43,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nest.core.infraestructura.d
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nest.core.infraestructura.logistica", "nest.core.infraestructura.logistica\nest.core.infraestructura.logistica.csproj", "{574F996B-0195-4F99-B314-8F305087CD4B}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nest.core.infraestructura.telegram", "nest.core.infraestructura.telegram\nest.core.infraestructura.telegram.csproj", "{DC3B8812-3BD1-4566-969A-93161067DA80}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "nest.core.infraestructura.costos", "nest.core.infraestructura.costos\nest.core.infraestructura.costos.csproj", "{DFDBFC3E-45F2-40EE-9B2F-B1896F6A4CDF}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "nest.core.aplicacion.costos", "nest.core.aplicacion.costos\nest.core.aplicacion.costos.csproj", "{83594524-1D39-4354-8665-9FDA978052FC}"
@@ -99,17 +101,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "nest.core.aplicacion.iclock
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "nest.core.infraestructura.iclock", "nest.core.infraestructura.iclock\nest.core.infraestructura.iclock.csproj", "{3066D5A9-6810-49F8-B93B-0F9A4B1D8A2E}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nest.core.aplicacion.telegram", "nest.core.aplicacion.telegram\nest.core.aplicacion.telegram.csproj", "{9838EB89-234B-4842-A606-8680C5F74826}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{9838EB89-234B-4842-A606-8680C5F74826}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9838EB89-234B-4842-A606-8680C5F74826}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9838EB89-234B-4842-A606-8680C5F74826}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9838EB89-234B-4842-A606-8680C5F74826}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1C20BC2E-C0A3-4799-B521-EE42131D7B25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1C20BC2E-C0A3-4799-B521-EE42131D7B25}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3A39EE9A-F8B2-4EC7-B3BB-6224E97E4B8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -126,6 +122,8 @@ Global
 		{63990945-2B5F-49C5-8857-D465CDD521D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{574F996B-0195-4F99-B314-8F305087CD4B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{574F996B-0195-4F99-B314-8F305087CD4B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC3B8812-3BD1-4566-969A-93161067DA80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC3B8812-3BD1-4566-969A-93161067DA80}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DFDBFC3E-45F2-40EE-9B2F-B1896F6A4CDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{DFDBFC3E-45F2-40EE-9B2F-B1896F6A4CDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{83594524-1D39-4354-8665-9FDA978052FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -183,7 +181,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{9838EB89-234B-4842-A606-8680C5F74826} = {0C7E7657-5A4E-423A-876C-85816FF210D6}
 		{1C20BC2E-C0A3-4799-B521-EE42131D7B25} = {9842F033-5A3B-44D2-AE92-A15CB82003E5}
 		{3A39EE9A-F8B2-4EC7-B3BB-6224E97E4B8B} = {B8494947-0BD9-4763-BC5A-40667E95E294}
 		{F71CDDA5-374C-495E-B4AC-49034077CA51} = {7598498A-9B3E-4E43-9743-73C8A19EE155}
@@ -192,6 +189,7 @@ Global
 		{88C6B1E9-18FB-418D-8E74-B8E559A0C3D8} = {0C7E7657-5A4E-423A-876C-85816FF210D6}
 		{63990945-2B5F-49C5-8857-D465CDD521D3} = {7598498A-9B3E-4E43-9743-73C8A19EE155}
 		{574F996B-0195-4F99-B314-8F305087CD4B} = {7598498A-9B3E-4E43-9743-73C8A19EE155}
+		{DC3B8812-3BD1-4566-969A-93161067DA80} = {7598498A-9B3E-4E43-9743-73C8A19EE155}
 		{DFDBFC3E-45F2-40EE-9B2F-B1896F6A4CDF} = {7598498A-9B3E-4E43-9743-73C8A19EE155}
 		{83594524-1D39-4354-8665-9FDA978052FC} = {0C7E7657-5A4E-423A-876C-85816FF210D6}
 		{838B2053-E960-4D33-991E-C44C9C5D5E87} = {7598498A-9B3E-4E43-9743-73C8A19EE155}

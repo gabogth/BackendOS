@@ -22,6 +22,7 @@
     <ProjectReference Include="..\nest.core.dominio\nest.core.dominio.csproj" />
     <ProjectReference Include="..\nest.core.infraestructura.general\nest.core.infraestructura.general.csproj" />
     <ProjectReference Include="..\nest.core.infraestructura.security\nest.core.infraestructura.security.csproj" />
+    <ProjectReference Include="..\nest.core.infraestructura.telegram\nest.core.infraestructura.telegram.csproj" />
   </ItemGroup>
 
   <ItemGroup>

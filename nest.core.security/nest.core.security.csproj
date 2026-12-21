@@ -40,7 +40,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\nest.core.aplicacion.telegram\nest.core.aplicacion.telegram.csproj" />
     <ProjectReference Include="..\nest.core.aplicacion.contabilidad\nest.core.aplicacion.contabilidad.csproj" />
     <ProjectReference Include="..\nest.core.aplicacion.corporativo\nest.core.aplicacion.corporativo.csproj" />
     <ProjectReference Include="..\nest.core.aplicacion.costos\nest.core.aplicacion.costos.csproj" />
