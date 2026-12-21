@@ -24,7 +24,7 @@ namespace nest.core.security.Controllers.General
         [ProducesResponseType(401)]
         public async Task<IActionResult> RecibirDesdeTelegram([FromRoute] string guia, CancellationToken ct)
         {
-            var command = new RaciemsaGuiasCrearCommand(guia);
+            var command = new RaciemsaGuiasTurnoCrearCommand(guia);
             await sender.Send(command, ct);
 
             // Telegram requiere HTTP 200 para confirmar recepción
@@ -52,7 +52,7 @@ namespace nest.core.security.Controllers.General
                 return Ok();
 
             // Enviar el menú principal cuando el usuario inicia el bot.
-            if (texto.Equals("/start", StringComparison.OrdinalIgnoreCase))
+            if (texto.Equals("hola", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
                     await sender.Send(new RaciemsaGuiasMenuPrincipalCommand(message.Chat.Id), ct);
