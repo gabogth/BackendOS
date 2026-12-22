@@ -48,6 +48,12 @@ namespace nest.core.security.Controllers.General
                     await sender.Send(new RaciemsaGuiasListarDestinosCrearCommand(message.Chat.Id), ct);
                 return Ok();
             }
+            else if (texto.Equals("Cancelar", StringComparison.OrdinalIgnoreCase))
+            {
+                if (message.Chat is not null)
+                    await sender.Send(new RaciemsaGuiasCancelarCommand(message.Chat.Id), ct);
+                return Ok();
+            }
             else
             {
                 RaciemsaGuiasDatosChatCommand command = new RaciemsaGuiasDatosChatCommand(message.Chat.Id);

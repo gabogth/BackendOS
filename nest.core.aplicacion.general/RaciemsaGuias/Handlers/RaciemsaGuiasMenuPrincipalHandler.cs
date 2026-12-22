@@ -21,7 +21,7 @@ namespace nest.core.aplicacion.general.RaciemsaGuias.Handlers
             await this.service.AskQuestion(
                 request.ChatId,
                 "¿Qué deseas hacer?",
-                new List<string> { "Solicitar turno", "Generar guía" },
+                new List<string> { "Solicitar turno", "Generar guía", "Cancelar" },
                 cancellationToken
             );
             return Unit.Value;
