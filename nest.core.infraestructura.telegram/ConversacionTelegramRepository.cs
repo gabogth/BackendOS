@@ -3,6 +3,7 @@
 using Amazon.DynamoDBv2;
 using Amazon.DynamoDBv2.Model;
 using nest.core.dominio.Telegram;
+using nest.core.dominio.Textract;
 using System.Globalization;
 
 namespace nest.core.infraestructura.telegram;
@@ -29,6 +30,13 @@ public sealed class ConversacionTelegramRepository : IConversacionTelegramReposi
         var item = Clave(conversacion.ChatId, conversacion.Sk);
         item["ultimo_seleccionado"] = new AttributeValue { S = conversacion.UltimoSeleccionado };
         item["proceso"] = new AttributeValue { S = conversacion.Proceso };
+        if (!string.IsNullOrWhiteSpace(conversacion.FotoFileId))
+            item["foto_file_id"] = new AttributeValue { S = conversacion.FotoFileId };
+        if (conversacion.RespuestasFoto is not null)
+            item["respuestas_foto"] = new AttributeValue
+            {
+                L = conversacion.RespuestasFoto.Select(PreguntaAtributo).ToList()
+            };
         item["ttl"] = new AttributeValue { N = conversacion.Ttl.ToString(CultureInfo.InvariantCulture) };
 
         await dynamo.PutItemAsync(new PutItemRequest { TableName = tableName, Item = item }, ct);
@@ -52,7 +60,7 @@ public sealed class ConversacionTelegramRepository : IConversacionTelegramReposi
         if (ttl <= DateTimeOffset.UtcNow.ToUnixTimeSeconds())
             return null;
 
-        return new ConversacionTelegram(item["id"].S, item["sk"].S, item["ultimo_seleccionado"].S, item["proceso"].S, ttl);
+        return DesdeItem(item, ttl);
     }
 
     public async Task EliminarAsync(long chatId, string sk, CancellationToken ct = default)
@@ -62,6 +70,33 @@ public sealed class ConversacionTelegramRepository : IConversacionTelegramReposi
             TableName = tableName,
             Key = Clave(chatId.ToString(CultureInfo.InvariantCulture), sk)
         }, ct);
+    }
+
+    public async Task EliminarPorChatIdAsync(long chatId, CancellationToken ct = default)
+    {
+        var id = chatId.ToString(CultureInfo.InvariantCulture);
+        var request = new QueryRequest
+        {
+            TableName = tableName,
+            KeyConditionExpression = "#id = :id",
+            ProjectionExpression = "#id, #sk",
+            ExpressionAttributeNames = new Dictionary<string, string> { ["#id"] = "id", ["#sk"] = "sk" },
+            ExpressionAttributeValues = new Dictionary<string, AttributeValue> { [":id"] = new() { S = id } },
+            ConsistentRead = true
+        };
+        var claves = new List<Dictionary<string, AttributeValue>>();
+        do
+        {
+            var response = await dynamo.QueryAsync(request, ct);
+            if (response.Items is not null)
+                foreach (var item in response.Items)
+                    claves.Add(Clave(item["id"].S, item["sk"].S));
+            request.ExclusiveStartKey = response.LastEvaluatedKey;
+        }
+        while (request.ExclusiveStartKey is not null && request.ExclusiveStartKey.Count > 0);
+
+        foreach (var clave in claves)
+            await dynamo.DeleteItemAsync(new DeleteItemRequest { TableName = tableName, Key = clave }, ct);
     }
 
     public async Task<ConversacionTelegram?> ObtenerPorChatIdAsync(long chatId, CancellationToken ct = default)
@@ -96,8 +131,7 @@ public sealed class ConversacionTelegramRepository : IConversacionTelegramReposi
                     if (masReciente is null || ttl > masReciente.Ttl ||
                         (ttl == masReciente.Ttl && string.CompareOrdinal(sk, masReciente.Sk) > 0))
                     {
-                        masReciente = new ConversacionTelegram(
-                            item["id"].S, sk, item["ultimo_seleccionado"].S, item["proceso"].S, ttl);
+                        masReciente = DesdeItem(item, ttl);
                     }
                 }
             }
@@ -107,6 +141,31 @@ public sealed class ConversacionTelegramRepository : IConversacionTelegramReposi
         while (request.ExclusiveStartKey is not null && request.ExclusiveStartKey.Count > 0);
 
         return masReciente;
+    }
+
+    private static ConversacionTelegram DesdeItem(Dictionary<string, AttributeValue> item, long ttl)
+    {
+        return new ConversacionTelegram(item["id"].S, item["sk"].S,
+            item["ultimo_seleccionado"].S, item["proceso"].S, ttl)
+        {
+            FotoFileId = item.TryGetValue("foto_file_id", out var foto) ? foto.S : null,
+            RespuestasFoto = item.TryGetValue("respuestas_foto", out var respuestas) && respuestas.L is not null
+                ? respuestas.L.Select(r => new PreguntaDocumento(r.M["pregunta_id"].S, r.M["pregunta"].S,
+                    r.M.TryGetValue("respuesta", out var respuesta) ? respuesta.S : null)).ToList()
+                : null
+        };
+    }
+
+    private static AttributeValue PreguntaAtributo(PreguntaDocumento pregunta)
+    {
+        var mapa = new Dictionary<string, AttributeValue>
+        {
+            ["pregunta_id"] = new() { S = pregunta.PreguntaId },
+            ["pregunta"] = new() { S = pregunta.Pregunta }
+        };
+        if (pregunta.Respuesta is not null)
+            mapa["respuesta"] = new AttributeValue { S = pregunta.Respuesta };
+        return new AttributeValue { M = mapa };
     }
 
     private static Dictionary<string, AttributeValue> Clave(string id, string sk)

@@ -34,27 +34,27 @@ namespace nest.core.security.Controllers.General
             var message = update.Message ?? update.EditedMessage;
             var texto = message?.Text?.Trim();
 
-            if (message is null || string.IsNullOrWhiteSpace(texto))
+            if (message?.Chat is null || (string.IsNullOrWhiteSpace(texto) && message.Photo is not { Length: > 0 }))
                 return Ok();
-            if (texto.Equals("hola", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(texto, "hola", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
                     await sender.Send(new RaciemsaGuiasMenuPrincipalCommand(message.Chat.Id), ct);
                 return Ok();
             } 
-            else if (texto.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase))
+            else if (string.Equals(texto, "Solicitar turno", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
                     await sender.Send(new RaciemsaGuiasListarDestinosCrearCommand(message.Chat.Id), ct);
                 return Ok();
             }
-            else if (texto.Equals("Cancelar", StringComparison.OrdinalIgnoreCase))
+            else if (string.Equals(texto, "Cancelar", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
                     await sender.Send(new RaciemsaGuiasCancelarCommand(message.Chat.Id), ct);
                 return Ok();
             }
-            else if (texto.Equals("Generar guía", StringComparison.OrdinalIgnoreCase))
+            else if (string.Equals(texto, "Generar guía", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
                     await sender.Send(new RaciemsaGuiasGenerarGuiaPreguntaCommand(message.Chat.Id), ct);
@@ -66,16 +66,19 @@ namespace nest.core.security.Controllers.General
                 var response = await sender.Send(command, ct);
                 if (response != null)
                 {
-                    if (response.UltimoSeleccionado.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase) &&
+                    if (!string.IsNullOrWhiteSpace(texto) &&
+                        response.UltimoSeleccionado.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase) &&
                         response.Proceso.Equals("TURNOS", StringComparison.OrdinalIgnoreCase))
                     {
                         await sender.Send(new RaciemsaGuiasTurnoCrearCommand(message.Chat.Id, texto), ct);
                         return Ok();
                     }
                     else if (response.UltimoSeleccionado.Equals("Generar guía", StringComparison.OrdinalIgnoreCase) &&
-                        response.Proceso.Equals("GUIAS", StringComparison.OrdinalIgnoreCase))
+                        response.Proceso.Equals("GUIAS", StringComparison.OrdinalIgnoreCase) &&
+                        message.Photo is { Length: > 0 })
                     {
-                        await sender.Send(new RaciemsaGuiasTurnoCrearCommand(message.Chat.Id, texto), ct);
+                        var foto = message.Photo.OrderByDescending(p => (long)p.Width * p.Height).First();
+                        await sender.Send(new RaciemsaGuiasFotoRecibidaCommand(message.Chat.Id, foto.FileId), ct);
                         return Ok();
                     }
                 }

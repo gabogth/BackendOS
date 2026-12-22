@@ -10,7 +10,7 @@ public sealed class RaciemsaGuiasCancelarHandler(
 {
     public async Task<Unit> Handle(RaciemsaGuiasCancelarCommand request, CancellationToken cancellationToken)
     {
-        await conversaciones.EliminarAsync(request.ChatId, request.ChatId.ToString(), cancellationToken);
+        await conversaciones.EliminarPorChatIdAsync(request.ChatId, cancellationToken);
         await mensajes.ShowMessage(request.ChatId, "Proceso cancelado", cancellationToken);
         return Unit.Value;
     }

@@ -1,3 +1,5 @@
+using nest.core.dominio.Textract;
+
 namespace nest.core.dominio.Telegram;
 
 public class ConversacionTelegram
@@ -15,5 +17,7 @@ public class ConversacionTelegram
     public string Sk { get; set; }
     public string UltimoSeleccionado { get; set; }
     public string Proceso { get; set; }
+    public string FotoFileId { get; set; }
+    public List<PreguntaDocumento> RespuestasFoto { get; set; }
     public long Ttl { get; set; }
 }
