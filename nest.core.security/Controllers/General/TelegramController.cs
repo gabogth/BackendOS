@@ -54,13 +54,26 @@ namespace nest.core.security.Controllers.General
                     await sender.Send(new RaciemsaGuiasCancelarCommand(message.Chat.Id), ct);
                 return Ok();
             }
+            else if (texto.Equals("Generar guía", StringComparison.OrdinalIgnoreCase))
+            {
+                if (message.Chat is not null)
+                    await sender.Send(new RaciemsaGuiasGenerarGuiaPreguntaCommand(message.Chat.Id), ct);
+                return Ok();
+            }
             else
             {
                 RaciemsaGuiasDatosChatCommand command = new RaciemsaGuiasDatosChatCommand(message.Chat.Id);
                 var response = await sender.Send(command, ct);
                 if (response != null)
                 {
-                    if (response.UltimoSeleccionado.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase))
+                    if (response.UltimoSeleccionado.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase) &&
+                        response.Proceso.Equals("TURNOS", StringComparison.OrdinalIgnoreCase))
+                    {
+                        await sender.Send(new RaciemsaGuiasTurnoCrearCommand(message.Chat.Id, texto), ct);
+                        return Ok();
+                    }
+                    else if (response.UltimoSeleccionado.Equals("Generar guía", StringComparison.OrdinalIgnoreCase) &&
+                        response.Proceso.Equals("GUIAS", StringComparison.OrdinalIgnoreCase))
                     {
                         await sender.Send(new RaciemsaGuiasTurnoCrearCommand(message.Chat.Id, texto), ct);
                         return Ok();
