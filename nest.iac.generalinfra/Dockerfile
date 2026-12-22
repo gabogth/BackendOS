@@ -1,4 +1,4 @@
-FROM pulumi/pulumi-dotnet:latest
+FROM pulumi/pulumi-dotnet-10.0
 
 WORKDIR /work
 

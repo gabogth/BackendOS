@@ -19,18 +19,6 @@ namespace nest.core.security.Controllers.General
             this.configuration = configuration;
         }
 
-        [HttpGet("{guia}")]
-        [ProducesResponseType(200)]
-        [ProducesResponseType(401)]
-        public async Task<IActionResult> RecibirDesdeTelegram([FromRoute] string guia, CancellationToken ct)
-        {
-            var command = new RaciemsaGuiasTurnoCrearCommand(guia);
-            await sender.Send(command, ct);
-
-            // Telegram requiere HTTP 200 para confirmar recepción
-            return Ok();
-        }
-
         [HttpPost("telegram-webhook")]
         [ProducesResponseType(200)]
         [ProducesResponseType(401)]
@@ -43,36 +31,39 @@ namespace nest.core.security.Controllers.General
                 if (!string.Equals(expectedSecret, receivedSecret, StringComparison.Ordinal))
                     return Unauthorized();
             }
-
-
             var message = update.Message ?? update.EditedMessage;
             var texto = message?.Text?.Trim();
 
             if (message is null || string.IsNullOrWhiteSpace(texto))
                 return Ok();
-
-            // Enviar el menú principal cuando el usuario inicia el bot.
             if (texto.Equals("hola", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
                     await sender.Send(new RaciemsaGuiasMenuPrincipalCommand(message.Chat.Id), ct);
                 return Ok();
-            }
-
-            if (texto.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase))
+            } 
+            else if (texto.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase))
             {
                 if (message.Chat is not null)
                     await sender.Send(new RaciemsaGuiasListarDestinosCrearCommand(message.Chat.Id), ct);
                 return Ok();
             }
+            else
+            {
+                RaciemsaGuiasDatosChatCommand command = new RaciemsaGuiasDatosChatCommand(message.Chat.Id);
+                var response = await sender.Send(command, ct);
+                if (response != null)
+                {
+                    if (response.UltimoSeleccionado.Equals("Solicitar turno", StringComparison.OrdinalIgnoreCase))
+                    {
+                        await sender.Send(new RaciemsaGuiasTurnoCrearCommand(message.Chat.Id, texto), ct);
+                        return Ok();
+                    }
+                }
+            }
 
-            // 3. Ejecutar tu Command existente mediante MediatR
-            //var command = new RaciemsaGuiasCrearCommand(texto);
-            //await sender.Send(command, ct);
-
+            
             Console.WriteLine($"RECIVED: {texto}");
-
-            // Telegram requiere HTTP 200 para confirmar recepción
             return Ok();
         }
 

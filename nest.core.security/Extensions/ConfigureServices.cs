@@ -36,6 +36,7 @@ namespace nest.core.security.Extensions
         public static IServiceCollection ConfigureAplication(this IServiceCollection services, IConfigurationManager configuration)
         {
             ConfigureCache(services, configuration);
+            nest.core.infraestructura.telegram.ConfigureServices.ConfigureTelegramInfrastructure(services);
             aplicacion.security.ConfigureServices.ConfigureInfraestructura(services, configuration);
             aplicacion.contabilidad.ConfigureServices.ConfigureInfraestructura(services, configuration);
             aplicacion.corporativo.ConfigureServices.ConfigureInfraestructura(services, configuration);

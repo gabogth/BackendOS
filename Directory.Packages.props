@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="AWSSDK.ECR" Version="4.0.101.6" />
+    <PackageVersion Include="AWSSDK.DynamoDBv2" Version="4.0.15" />
     <PackageVersion Include="AWSSDK.Extensions.NETCore.Setup" Version="4.0.102.1" />
     <PackageVersion Include="AWSSDK.Lambda" Version="4.0.108.2" />
     <PackageVersion Include="AWSSDK.S3" Version="4.0.104.1" />

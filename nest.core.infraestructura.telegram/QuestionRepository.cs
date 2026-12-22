@@ -30,5 +30,22 @@ namespace nest.core.infraestructura.telegram
             using var response = await httpClient.PostAsJsonAsync($"/bot{botToken}/sendMessage", payload, cancellationToken);
             response.EnsureSuccessStatusCode();
         }
+
+        public async Task ShowMessage(long chatId, string tittle, CancellationToken cancellationToken)
+        {
+            var botToken = config["Telegram:BotToken"];
+            if (string.IsNullOrWhiteSpace(botToken))
+                throw new InvalidOperationException("Falta Telegram:BotToken");
+
+            var payload = new
+            {
+                chat_id = chatId,
+                text = tittle,
+                reply_markup = new { remove_keyboard = true }
+            };
+
+            using var response = await httpClient.PostAsJsonAsync($"/bot{botToken}/sendMessage", payload, cancellationToken);
+            response.EnsureSuccessStatusCode();
+        }
     }
 }

@@ -12,6 +12,7 @@ namespace nest.iac.generalinfra
         [Output("apiEndpoint")] public Output<string> ApiEndpoint { get; set; }
         [Output("apiId")] public Output<string> ApiId { get; set; }
         [Output("bucketName")] public Output<string> BucketName { get; set; }
+        [Output("telegramConversationTableName")] public Output<string> TelegramConversationTableName { get; set; }
 
         public Index()
         {
@@ -29,6 +30,7 @@ namespace nest.iac.generalinfra
             //var ecsCluster = new EcsCreator(ecsName, ecsCapacityName).Build();
             var rdsInstance = new RdsCreator(subnetGroupName, rdsInstanceName).Build();
             var bucket = new BucketCreator(bucketName).Build();
+            var telegramTable = new DynamoTableCreator($"{Deployment.Instance.ProjectName}-telegram-conversations").Build();
             var apiGatewayCreator = new ApiGatewayCreator(prefix, apiGatewayName, routePath);
 
             //Servicios
@@ -50,6 +52,7 @@ namespace nest.iac.generalinfra
             ApiEndpoint = apiGateway.ApiEndpoint;
             ApiId = apiGateway.Id;
             BucketName = bucket.BucketName;
+            TelegramConversationTableName = telegramTable.Name;
         }
 
     }

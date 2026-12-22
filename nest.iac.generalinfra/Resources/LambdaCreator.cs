@@ -43,6 +43,7 @@ namespace nest.iac.generalinfra.Resources
                 { "IS_LAMBDA", "True" },
                 { "URL_ENDPOINT", this.endpointUrl },
                 { "MAIN_BUCKET", this.bucketName },
+                { "RACIEMSA_TELEGRAM_CONVERSATION_TABLE_NAME", $"{Deployment.Instance.ProjectName}-telegram-conversations" },
                 { "TZ", "America/Lima" },
                 { "Logging__LogLevel__Default", "Information" },
                 { "Logging__LogLevel__Microsoft__AspNetCore", "Warning" },

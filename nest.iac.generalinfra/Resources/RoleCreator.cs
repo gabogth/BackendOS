@@ -104,7 +104,7 @@ namespace nest.iac.generalinfra.Resources
                     {
                         { "Effect", "Allow" },
                         { "Action", new [] {
-                            "dynamodb:PutItem"
+                            "dynamodb:*"
                         } },
                         { "Resource", new [] { "*" } }
                     },

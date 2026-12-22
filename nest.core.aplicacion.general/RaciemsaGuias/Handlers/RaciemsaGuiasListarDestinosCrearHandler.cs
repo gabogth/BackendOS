@@ -14,23 +14,27 @@ namespace nest.core.aplicacion.general.Sexos.Handlers
         private readonly HttpClient httpClient;
         private readonly IConfiguration configuration;
         private readonly IQuestionRepository questionRepository;
+        private readonly IConversacionTelegramRepository conversacionTelegramRepository;
 
         public RaciemsaGuiasListarDestinosCrearHandler(
             ILogger<RaciemsaGuiasListarDestinosCrearHandler> logger, 
             IHttpClientFactory httpClientFactory, 
             IConfiguration configuration,
-            IQuestionRepository questionRepository)
+            IQuestionRepository questionRepository,
+            IConversacionTelegramRepository conversacionTelegramRepository)
         {
             this.logger = logger;
             this.httpClient = httpClientFactory.CreateClient("googleForms");
             this.configuration = configuration;
             this.questionRepository = questionRepository;
+            this.conversacionTelegramRepository = conversacionTelegramRepository;
         }
 
         public async Task<Unit> Handle(RaciemsaGuiasListarDestinosCrearCommand request, CancellationToken cancellationToken)
         {
             try
             {
+                await conversacionTelegramRepository.GuardarAsync(new ConversacionTelegram(request.ChatId.ToString(), request.ChatId.ToString(), "Solicitar turno", "TURNOS", DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds()), cancellationToken);
                 var response = await httpClient.GetAsync(this.configuration["RaciemsaGuias:LocalesForm"]);
                 var responseString = await response.Content.ReadAsStringAsync();
                 var opciones = ExtraerOpciones(responseString, 411177078);
