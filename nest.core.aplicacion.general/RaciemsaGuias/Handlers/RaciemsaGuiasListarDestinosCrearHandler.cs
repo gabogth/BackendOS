@@ -37,8 +37,9 @@ namespace nest.core.aplicacion.general.Sexos.Handlers
                 await conversacionTelegramRepository.GuardarAsync(new ConversacionTelegram(request.ChatId.ToString(), request.ChatId.ToString(), "Solicitar turno", "TURNOS", DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds()), cancellationToken);
                 var response = await httpClient.GetAsync(this.configuration["RaciemsaGuias:LocalesForm"]);
                 var responseString = await response.Content.ReadAsStringAsync();
-                var opciones = ExtraerOpciones(responseString, 411177078);
-                if(opciones == null)
+                //var opciones = ExtraerOpciones(responseString, 411177078);
+                var opciones = ExtraerOpciones(responseString, 1621173053);
+                if (opciones == null)
                     opciones = new List<string>();
                 opciones.Add("Cancelar");
                 await this.questionRepository.AskQuestion(request.ChatId, "Selecciona un destino:", opciones, cancellationToken);
