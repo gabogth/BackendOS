@@ -42,6 +42,7 @@ namespace nest.core.infraestructura.security.Security
 
             return claims
                 .Select(x => new Claim(x.ClaimType!, x.ClaimValue!))
+                .DistinctBy(x => new { x.Type, x.Value })
                 .ToList();
         }
     }

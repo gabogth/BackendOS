@@ -20,6 +20,7 @@ export class LoginPageComponent {
   protected readonly isSubmitting = signal(false);
   protected readonly hasError = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
+  protected readonly isPasswordVisible = signal(false);
 
   protected readonly loginForm = this.formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -56,5 +57,9 @@ export class LoginPageComponent {
   protected showError(controlName: 'email' | 'password'): boolean {
     const control = this.loginForm.controls[controlName];
     return control.invalid && (control.touched || control.dirty);
+  }
+
+  protected togglePasswordVisibility(): void {
+    this.isPasswordVisible.update((visible) => !visible);
   }
 }
